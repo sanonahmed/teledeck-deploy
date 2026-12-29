@@ -10,7 +10,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/339duv1rwm08o.js",
       "static/chunks/3hr7n9mtsnwa_.js",
       "static/chunks/34iadwiy_k_kf.js",
-      "static/chunks/13c-2-cynhi6a.css",
+      "static/chunks/3qf26f2_7q0tt.css",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/_error": [
@@ -29,14 +29,14 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/3p18si0nfv-y_.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/3hr7n9mtsnwa_.js",
-      "static/chunks/2ernqs0nk306v.js",
+      "static/chunks/3kkhh3zhj1fni.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/bots": [
       "static/chunks/36rdgitxg3js-.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/3hr7n9mtsnwa_.js",
-      "static/chunks/2ernqs0nk306v.js",
+      "static/chunks/3kkhh3zhj1fni.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/offer": [
@@ -79,9 +79,9 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/MtPUcC8vI_U3DGh_cCLi-/_buildManifest.js",
-    "static/MtPUcC8vI_U3DGh_cCLi-/_ssgManifest.js",
-    "static/MtPUcC8vI_U3DGh_cCLi-/_clientMiddlewareManifest.js"
+    "static/ie607Nb6S0aKFKrCGxFH7/_buildManifest.js",
+    "static/ie607Nb6S0aKFKrCGxFH7/_ssgManifest.js",
+    "static/ie607Nb6S0aKFKrCGxFH7/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -102,7 +102,7 @@ globalThis.__BUILD_MANIFEST = {
         "static/chunks/3p18si0nfv-y_.js",
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/3hr7n9mtsnwa_.js",
-        "static/chunks/2ernqs0nk306v.js"
+        "static/chunks/3kkhh3zhj1fni.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -114,7 +114,7 @@ globalThis.__BUILD_MANIFEST = {
         "static/chunks/36rdgitxg3js-.js",
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/3hr7n9mtsnwa_.js",
-        "static/chunks/2ernqs0nk306v.js"
+        "static/chunks/3kkhh3zhj1fni.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -203,7 +203,7 @@ globalThis.__BUILD_MANIFEST = {
         "static/chunks/339duv1rwm08o.js",
         "static/chunks/3hr7n9mtsnwa_.js",
         "static/chunks/34iadwiy_k_kf.js",
-        "static/chunks/13c-2-cynhi6a.css"
+        "static/chunks/3qf26f2_7q0tt.css"
       ],
       "runtimeModuleIds": [
         10783,
