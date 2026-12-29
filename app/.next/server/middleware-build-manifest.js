@@ -29,14 +29,14 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/3p18si0nfv-y_.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/3hr7n9mtsnwa_.js",
-      "static/chunks/22y12lobkgqwp.js",
+      "static/chunks/2ernqs0nk306v.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/bots": [
       "static/chunks/36rdgitxg3js-.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/3hr7n9mtsnwa_.js",
-      "static/chunks/22y12lobkgqwp.js",
+      "static/chunks/2ernqs0nk306v.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/offer": [
@@ -79,9 +79,9 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/KKbg-aCHZ8bwwq6-vnj4g/_buildManifest.js",
-    "static/KKbg-aCHZ8bwwq6-vnj4g/_ssgManifest.js",
-    "static/KKbg-aCHZ8bwwq6-vnj4g/_clientMiddlewareManifest.js"
+    "static/h4BxHn7Ns6MBpXDL8JLRd/_buildManifest.js",
+    "static/h4BxHn7Ns6MBpXDL8JLRd/_ssgManifest.js",
+    "static/h4BxHn7Ns6MBpXDL8JLRd/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -102,7 +102,7 @@ globalThis.__BUILD_MANIFEST = {
         "static/chunks/3p18si0nfv-y_.js",
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/3hr7n9mtsnwa_.js",
-        "static/chunks/22y12lobkgqwp.js"
+        "static/chunks/2ernqs0nk306v.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -114,7 +114,7 @@ globalThis.__BUILD_MANIFEST = {
         "static/chunks/36rdgitxg3js-.js",
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/3hr7n9mtsnwa_.js",
-        "static/chunks/22y12lobkgqwp.js"
+        "static/chunks/2ernqs0nk306v.js"
       ],
       "runtimeModuleIds": [
         10783,
