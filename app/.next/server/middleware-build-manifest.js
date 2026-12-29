@@ -79,9 +79,9 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/Bf-TZ_iiK4OCQ9mGDdgvJ/_buildManifest.js",
-    "static/Bf-TZ_iiK4OCQ9mGDdgvJ/_ssgManifest.js",
-    "static/Bf-TZ_iiK4OCQ9mGDdgvJ/_clientMiddlewareManifest.js"
+    "static/MtPUcC8vI_U3DGh_cCLi-/_buildManifest.js",
+    "static/MtPUcC8vI_U3DGh_cCLi-/_ssgManifest.js",
+    "static/MtPUcC8vI_U3DGh_cCLi-/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
