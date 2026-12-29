@@ -168,7 +168,7 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
     ON CONFLICT DO NOTHING RETURNING id`).length?f:"already"},"t",0,async function(a,b,c){if(!["paid","rejected"].includes(c))throw new g.K("Invalid decision.");let[d]=await a`UPDATE teledeck_withdrawals
     SET status=${c},decided_at=now()
     WHERE id=${b} AND status='pending' RETURNING *`;if(!d)throw new g.K("This withdrawal was already decided.",409);return"rejected"===c&&await a`UPDATE teledeck_wallets SET balance=balance+${d.amount},updated_at=now()
-      WHERE user_key=${d.user_key}`,(0,j.f)(d)},"u",0,async function(){let a=(0,e.neon)(process.env.DATABASE_URL);return B??=a.transaction([a`CREATE TABLE IF NOT EXISTS teledeck_state (
+      WHERE user_key=${d.user_key}`,(0,j.f)(d)},"u",0,async function(){if(!process.env.DATABASE_URL)throw new g.K("Set DATABASE_URL (your Neon connection link) on the server.",503);let a=(0,e.neon)(process.env.DATABASE_URL);B??=a.transaction([a`CREATE TABLE IF NOT EXISTS teledeck_state (
       id int PRIMARY KEY CHECK(id=1), payload text,
       attempts int NOT NULL DEFAULT 0, window_start timestamptz DEFAULT now(),
       lease uuid, lease_until timestamptz)`,a`CREATE TABLE IF NOT EXISTS teledeck_chat_limits (
@@ -230,7 +230,7 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       features jsonb NOT NULL DEFAULT '{}'::jsonb,
       bound_url text, activated_at timestamptz, last_heartbeat timestamptz,
       pending_reset text, created_at timestamptz NOT NULL DEFAULT now())`,a`CREATE INDEX IF NOT EXISTS teledeck_referrals_referred
-      ON teledeck_referrals (referred_key)`,a`INSERT INTO teledeck_state (id) VALUES (1) ON CONFLICT DO NOTHING`]).catch(a=>{throw B=null,a}),await B,a},"v",0,t,"w",0,async function(a,b,c,d){let e=Math.max(1,Math.floor(Number(d)||1)),[f]=await a`SELECT count(*)::int AS n FROM teledeck_campaign_joins
+      ON teledeck_referrals (referred_key)`,a`INSERT INTO teledeck_state (id) VALUES (1) ON CONFLICT DO NOTHING`]).catch(a=>{throw B=null,a});try{await Promise.race([B,(0,d.setTimeout)(1e4).then(()=>{throw new g.K("Database connection timed out. Check DATABASE_URL (your Neon connection link) on Render.",503)})])}catch(a){throw B=null,a}return a},"v",0,t,"w",0,async function(a,b,c,d){let e=Math.max(1,Math.floor(Number(d)||1)),[f]=await a`SELECT count(*)::int AS n FROM teledeck_campaign_joins
     WHERE campaign_id=${Number(c)}`,g=Math.max(1,Math.ceil(f.n/10)),h=Math.min(e,g),i=await p(a,Number(c),10,(h-1)*10);return{page:h,pages:g,participants:f.n,leaderboard:i.map((a,c)=>({rank:(h-1)*10+c+1,name:a.name||(a.username?"@"+a.username:"User"),refers:a.refers,me:a.user_key===b.key}))}},"x",0,async function(a){let[b]=await a`SELECT
     (SELECT count(*) FROM teledeck_wallets) AS users,
     (SELECT COALESCE(sum(balance),0) FROM teledeck_wallets) AS balances,

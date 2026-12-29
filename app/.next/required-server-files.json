@@ -105,7 +105,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/home/hatch/workspace/teledeck-build-src",
+    "outputFileTracingRoot": "/home/hatch/workspace/teledeck-fix",
     "enablePrerenderSourceMaps": true,
     "cacheComponents": false,
     "cacheLife": {
@@ -345,13 +345,13 @@
       "teleproto",
       "@neondatabase/serverless"
     ],
-    "repoRoot": "/home/hatch/workspace/teledeck-build-src",
+    "repoRoot": "/home/hatch/workspace/teledeck-fix",
     "turbopack": {
-      "root": "/home/hatch/workspace/teledeck-build-src"
+      "root": "/home/hatch/workspace/teledeck-fix"
     },
     "distDirRoot": ".next"
   },
-  "appDir": "/home/hatch/workspace/teledeck-build-src",
+  "appDir": "/home/hatch/workspace/teledeck-fix",
   "relativeAppDir": "",
   "files": [
     ".next/package.json",
