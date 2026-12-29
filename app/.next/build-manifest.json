@@ -1,7 +1,7 @@
 {
   "pages": {
     "/": [
-      "static/chunks/3-glz8tg1e9tq.js",
+      "static/chunks/0s4l_vdaofi_r.js",
       "static/chunks/3hr7n9mtsnwa_.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
@@ -10,7 +10,7 @@
       "static/chunks/339duv1rwm08o.js",
       "static/chunks/3hr7n9mtsnwa_.js",
       "static/chunks/34iadwiy_k_kf.js",
-      "static/chunks/0f919g6vskk7_.css",
+      "static/chunks/09j_cd1mcaaed.css",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/_error": [
@@ -79,9 +79,9 @@
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/h4BxHn7Ns6MBpXDL8JLRd/_buildManifest.js",
-    "static/h4BxHn7Ns6MBpXDL8JLRd/_ssgManifest.js",
-    "static/h4BxHn7Ns6MBpXDL8JLRd/_clientMiddlewareManifest.js"
+    "static/4OwHEDtoKz6sE0pHFm4qO/_buildManifest.js",
+    "static/4OwHEDtoKz6sE0pHFm4qO/_ssgManifest.js",
+    "static/4OwHEDtoKz6sE0pHFm4qO/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -123,7 +123,7 @@
     },
     "/": {
       "otherChunks": [
-        "static/chunks/3-glz8tg1e9tq.js",
+        "static/chunks/0s4l_vdaofi_r.js",
         "static/chunks/3hr7n9mtsnwa_.js",
         "static/chunks/34iadwiy_k_kf.js"
       ],
@@ -203,7 +203,7 @@
         "static/chunks/339duv1rwm08o.js",
         "static/chunks/3hr7n9mtsnwa_.js",
         "static/chunks/34iadwiy_k_kf.js",
-        "static/chunks/0f919g6vskk7_.css"
+        "static/chunks/09j_cd1mcaaed.css"
       ],
       "runtimeModuleIds": [
         10783,
