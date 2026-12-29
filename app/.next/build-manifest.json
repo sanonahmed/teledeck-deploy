@@ -1,7 +1,7 @@
 {
   "pages": {
     "/": [
-      "static/chunks/31nfl44295xm0.js",
+      "static/chunks/2u2spdp3h9nut.js",
       "static/chunks/3hr7n9mtsnwa_.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
@@ -29,14 +29,14 @@
       "static/chunks/3p18si0nfv-y_.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/3hr7n9mtsnwa_.js",
-      "static/chunks/2_2ndq6whizhw.js",
+      "static/chunks/36z9p7ge24eqq.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/bots": [
       "static/chunks/36rdgitxg3js-.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/3hr7n9mtsnwa_.js",
-      "static/chunks/2_2ndq6whizhw.js",
+      "static/chunks/36z9p7ge24eqq.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/offer": [
@@ -79,9 +79,9 @@
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/wLKQg8gnVNf_mG97bsglJ/_buildManifest.js",
-    "static/wLKQg8gnVNf_mG97bsglJ/_ssgManifest.js",
-    "static/wLKQg8gnVNf_mG97bsglJ/_clientMiddlewareManifest.js"
+    "static/d7JtLQnjuCqa-sImTJQJw/_buildManifest.js",
+    "static/d7JtLQnjuCqa-sImTJQJw/_ssgManifest.js",
+    "static/d7JtLQnjuCqa-sImTJQJw/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -102,7 +102,7 @@
         "static/chunks/3p18si0nfv-y_.js",
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/3hr7n9mtsnwa_.js",
-        "static/chunks/2_2ndq6whizhw.js"
+        "static/chunks/36z9p7ge24eqq.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -114,7 +114,7 @@
         "static/chunks/36rdgitxg3js-.js",
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/3hr7n9mtsnwa_.js",
-        "static/chunks/2_2ndq6whizhw.js"
+        "static/chunks/36z9p7ge24eqq.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -123,7 +123,7 @@
     },
     "/": {
       "otherChunks": [
-        "static/chunks/31nfl44295xm0.js",
+        "static/chunks/2u2spdp3h9nut.js",
         "static/chunks/3hr7n9mtsnwa_.js",
         "static/chunks/34iadwiy_k_kf.js"
       ],
