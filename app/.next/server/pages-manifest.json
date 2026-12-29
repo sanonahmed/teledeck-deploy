@@ -10,6 +10,7 @@
   "/api/health": "pages/api/health.js",
   "/api/license": "pages/api/license.js",
   "/api/miniapp": "pages/api/miniapp.js",
+  "/api/miniapp-frame/[...path]": "pages/api/miniapp-frame/[...path].js",
   "/api/offer": "pages/api/offer.js",
   "/api/panel": "pages/api/panel.js",
   "/api/setup": "pages/api/setup.js",

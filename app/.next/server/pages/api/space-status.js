@@ -1,5 +1,5 @@
 var R=require("../../chunks/[turbopack]_runtime.js")("server/pages/api/space-status.js")
-R.c("server/chunks/[root-of-the-server]__1g_4k2z5r_dk1._.js")
+R.c("server/chunks/[root-of-the-server]__0m1_mu1six_km._.js")
 R.c("server/chunks/[root-of-the-server]__10g0cjyo39sa_._.js")
 R.c("server/chunks/_12or7_45hujz7._.js")
 R.c("server/chunks/[root-of-the-server]__0f1g89d6evc4r._.js")

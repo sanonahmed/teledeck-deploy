@@ -1,0 +1,11 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/pages/api/miniapp-frame/[...path].js")
+R.c("server/chunks/[root-of-the-server]__1hy9aq6iw19zs._.js")
+R.c("server/chunks/lib_0ikd-uj54w6gn._.js")
+R.c("server/chunks/lib_license_mjs_216iven4vidxu._.js")
+R.c("server/chunks/[root-of-the-server]__10g0cjyo39sa_._.js")
+R.c("server/chunks/_0gdzgmqc9kgyl._.js")
+R.c("server/chunks/[root-of-the-server]__0f1g89d6evc4r._.js")
+R.c("server/chunks/lib_1teevk149x__k._.js")
+R.c("server/chunks/[root-of-the-server]__103b2j8p0ytxo._.js")
+R.m(64763)
+module.exports=R.m(64763).exports

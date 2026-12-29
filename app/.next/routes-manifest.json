@@ -16,7 +16,29 @@
   ],
   "headers": [
     {
-      "source": "/:path*",
+      "source": "/api/miniapp-frame/:path*",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ],
+      "regex": "^/api/miniapp-frame(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/((?!api/miniapp-frame/).*)",
       "headers": [
         {
           "key": "X-Frame-Options",
@@ -35,7 +57,7 @@
           "value": "camera=(), microphone=(), geolocation=()"
         }
       ],
-      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      "regex": "^(?:/((?!api/miniapp-frame/).*))(?:/)?$"
     }
   ],
   "onMatchHeaders": [],
@@ -44,7 +66,16 @@
     "afterFiles": [],
     "fallback": []
   },
-  "dynamicRoutes": [],
+  "dynamicRoutes": [
+    {
+      "page": "/api/miniapp-frame/[...path]",
+      "regex": "^/api/miniapp\\-frame/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpath": "nxtPpath"
+      },
+      "namedRegex": "^/api/miniapp\\-frame/(?<nxtPpath>.+?)(?:/)?$"
+    }
+  ],
   "staticRoutes": [
     {
       "page": "/",
@@ -170,7 +201,7 @@
   "dataRoutes": [
     {
       "page": "/task",
-      "dataRouteRegex": "^/_next/data/Eq6\\-7zm7hMegx6Xl9lbc_/task\\.json$"
+      "dataRouteRegex": "^/_next/data/KKbg\\-aCHZ8bwwq6\\-vnj4g/task\\.json$"
     }
   ],
   "rsc": {
