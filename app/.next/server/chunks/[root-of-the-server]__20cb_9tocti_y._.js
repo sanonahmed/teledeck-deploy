@@ -58,18 +58,21 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
     FROM teledeck_task_records r JOIN teledeck_tasks t ON t.id=r.task_id
     ORDER BY r.id DESC LIMIT 100`;return{commissionPercent:Number(await w(a,"refer_commission_percent","0")),tasks:b.map(a=>({id:Number(a.id),title:a.title,buttonText:a.button_text,successText:a.success_text,approveText:a.approve_text,rejectText:a.reject_text,reward:Number(a.reward),holdDays:a.hold_days,active:a.active,holdingCount:a.holding_count,approvedCount:a.approved_count})),records:c.map(a=>({id:Number(a.id),title:a.title,userKey:a.user_key,username:a.username,name:a.name,status:a.status,reward:a.reward_num,createdAt:a.created_at,releaseAt:a.release_at}))}}async function B(a){return(await a`SELECT id,name,status,features,bound_url,activated_at,
       last_heartbeat,created_at,pending_reset IS NOT NULL AS pending_reset,
-      share_status,share_version,share_requested_at,share_applied_at,share_error
+      share_status,share_version,share_requested_at,share_applied_at,share_error,
+      telegram,telegram_reported_at
     FROM teledeck_kid_spaces ORDER BY id DESC`).map(l.shapeKidSpace)}async function C(a,b){if(!(0,l.validLicenseKeyShape)(b))throw new g.K("Invalid license key.",401);let[c]=await a`SELECT * FROM teledeck_kid_spaces
     WHERE license_hash=${(0,l.hashLicenseKey)(b)}`;if(!c)throw new g.K("Invalid license key.",401);return c}function D(a,b){let c=(0,l.cleanBoundUrl)(b);if(a.bound_url&&c&&a.bound_url!==c)throw new g.K("This license is bound to another address. Ask the provider to reset the binding.",403);return c}a.s(["$",0,async function(a,b,c,d){if(!b||!c||!d?.length)return;let e=(0,i.r)(b);for(let b of(await a`DELETE FROM teledeck_chat_history
     WHERE created_at<now()-make_interval(days=>${i.M})`,d))await a`INSERT INTO teledeck_chat_history (visitor_hash,bot_id,role,kind,body)
-      VALUES (${e},${c},${b.role},${b.kind},${b.text})`},"A",0,u,"B",0,async function(a,b){return await a`DELETE FROM teledeck_kid_spaces WHERE id=${Number(b)}`,{spaces:await B(a)}},"C",0,async function(a,{licenseKey:b,url:c,ackReset:d,shareAck:e}){let f=await C(a,b);D(f,c),d&&f.pending_reset&&await a`UPDATE teledeck_kid_spaces SET pending_reset=NULL WHERE id=${f.id}`,e&&Number(e.version)===Number(f.share_version)&&f.pending_share&&(e.ok?await a`UPDATE teledeck_kid_spaces SET pending_share=NULL,
+      VALUES (${e},${c},${b.role},${b.kind},${b.text})`},"A",0,u,"B",0,async function(a,b){return await a`DELETE FROM teledeck_kid_spaces WHERE id=${Number(b)}`,{spaces:await B(a)}},"C",0,async function(a,{licenseKey:b,url:c,ackReset:d,shareAck:e,telegram:f}){let g=await C(a,b);D(g,c),d&&g.pending_reset&&await a`UPDATE teledeck_kid_spaces SET pending_reset=NULL WHERE id=${g.id}`,e&&Number(e.version)===Number(g.share_version)&&g.pending_share&&(e.ok?await a`UPDATE teledeck_kid_spaces SET pending_share=NULL,
         share_status='applied',share_applied_at=now(),share_error=NULL
-        WHERE id=${f.id}`:await a`UPDATE teledeck_kid_spaces SET pending_share=NULL,
+        WHERE id=${g.id}`:await a`UPDATE teledeck_kid_spaces SET pending_share=NULL,
         share_status='failed',share_error=${String(e.error||"Apply failed").slice(0,300)}
-        WHERE id=${f.id}`);let[g]=await a`UPDATE teledeck_kid_spaces SET
+        WHERE id=${g.id}`);let i=(0,l.cleanTelegramSummary)(f),[j]=await a`UPDATE teledeck_kid_spaces SET
       bound_url=COALESCE(bound_url,${(0,l.cleanBoundUrl)(c)}),
+      telegram=COALESCE(${i?JSON.stringify(i):null}::jsonb,telegram),
+      telegram_reported_at=CASE WHEN ${!!i} THEN now() ELSE telegram_reported_at END,
       activated_at=COALESCE(activated_at,now()),last_heartbeat=now()
-    WHERE id=${f.id} RETURNING *`,i=[];if(g.pending_share&&"enabled"===g.status&&i.push({type:"apply_settings",version:Number(g.share_version),package:g.pending_share}),g.pending_reset&&!d)try{let{tempPassword:a}=(0,h.v)(g.pending_reset,"kid-reset");a&&i.push({type:"admin_password_reset",tempPassword:a})}catch{}return{status:g.status,features:(0,l.normalizeFeatures)(g.features),name:g.name,boundUrl:g.bound_url,commands:i}},"D",0,async function(a,b){let c=(0,l.generateLicenseKey)(),[d]=await a`UPDATE teledeck_kid_spaces SET
+    WHERE id=${g.id} RETURNING *`,k=[];if(j.pending_share&&"enabled"===j.status&&k.push({type:"apply_settings",version:Number(j.share_version),package:j.pending_share}),j.pending_reset&&!d)try{let{tempPassword:a}=(0,h.v)(j.pending_reset,"kid-reset");a&&k.push({type:"admin_password_reset",tempPassword:a})}catch{}return{status:j.status,features:(0,l.normalizeFeatures)(j.features),name:j.name,boundUrl:j.bound_url,commands:k}},"D",0,async function(a,b){let c=(0,l.generateLicenseKey)(),[d]=await a`UPDATE teledeck_kid_spaces SET
       license_hash=${(0,l.hashLicenseKey)(c)},bound_url=NULL,activated_at=NULL
     WHERE id=${Number(b)} RETURNING *`;if(!d)throw new g.K("Kid space not found.",404);return{space:(0,l.shapeKidSpace)(d),licenseKey:c,spaces:await B(a)}},"E",0,async function(a,b,{method:c,account:d,amount:e}){let f=await r(a);if(!(0,j.Y)(new Date,f))throw new g.K("উত্তোলন শুধুমাত্র প্রতি শুক্রবার সকাল ৬টা থেকে বিকেল ৫টা পর্যন্ত করা যাবে।",400);let{fee:h,net:i}=(0,j.I)(e,f);await q(a,b);let[k]=await a`UPDATE teledeck_wallets
     SET balance=balance-${e},updated_at=now()
@@ -167,10 +170,12 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
     FROM teledeck_task_records WHERE user_key=${b.key}`,d=await a`SELECT r.id,r.status,r.reward::float AS reward,r.created_at,r.release_at,t.title
     FROM teledeck_task_records r JOIN teledeck_tasks t ON t.id=r.task_id
     WHERE r.user_key=${b.key} ORDER BY r.id DESC LIMIT 30`;return{holdingBalance:c.holding,totalEarned:c.earned,tasksDone:c.done,taskRecords:d.map(a=>({id:Number(a.id),title:a.title,status:a.status,reward:a.reward,createdAt:a.created_at,releaseAt:a.release_at}))}},"h",0,async function(a,b,c){await q(a,b);let d=(await a`${F(a)} WHERE c.id=${Number(c)}`).map(k.g)[0];if(!d||!d.live)throw new g.K("Campaign is not live.");return await a`INSERT INTO teledeck_campaign_joins(campaign_id,user_key)
-    VALUES (${d.id},${b.key}) ON CONFLICT DO NOTHING`,d},"i",0,async function(a,{licenseKey:b,url:c}){let d=await C(a,b),e=D(d,c),[f]=await a`UPDATE teledeck_kid_spaces SET
-      bound_url=COALESCE(bound_url,${e}),
+    VALUES (${d.id},${b.key}) ON CONFLICT DO NOTHING`,d},"i",0,async function(a,{licenseKey:b,url:c,telegram:d}){let e=await C(a,b),f=D(e,c),g=(0,l.cleanTelegramSummary)(d),[h]=await a`UPDATE teledeck_kid_spaces SET
+      bound_url=COALESCE(bound_url,${f}),
+      telegram=COALESCE(${g?JSON.stringify(g):null}::jsonb,telegram),
+      telegram_reported_at=CASE WHEN ${!!g} THEN now() ELSE telegram_reported_at END,
       activated_at=COALESCE(activated_at,now()),last_heartbeat=now()
-    WHERE id=${d.id} RETURNING *`;return{status:f.status,features:(0,l.normalizeFeatures)(f.features),name:f.name,boundUrl:f.bound_url}},"k",0,async function(a,b,c){return b&&c?(await a`SELECT role,kind,body,created_at FROM teledeck_chat_history
+    WHERE id=${e.id} RETURNING *`;return{status:h.status,features:(0,l.normalizeFeatures)(h.features),name:h.name,boundUrl:h.bound_url}},"k",0,async function(a,b,c){return b&&c?(await a`SELECT role,kind,body,created_at FROM teledeck_chat_history
     WHERE visitor_hash=${(0,i.r)(b)} AND bot_id=${c}
       AND created_at>=now()-make_interval(days=>${i.M})
     ORDER BY id DESC LIMIT ${i.o}`).reverse():[]},"l",0,async function(a,b){let c=(0,l.generateLicenseKey)(),[d]=await a`INSERT INTO teledeck_kid_spaces(name,license_hash,features)
@@ -253,7 +258,7 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       status text NOT NULL DEFAULT 'enabled' CHECK(status IN ('enabled','disabled')),
       features jsonb NOT NULL DEFAULT '{}'::jsonb,
       bound_url text, activated_at timestamptz, last_heartbeat timestamptz,
-      pending_reset text, created_at timestamptz NOT NULL DEFAULT now())`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS pending_share jsonb`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_version bigint`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_status text`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_requested_at timestamptz`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_applied_at timestamptz`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_error text`,a`CREATE INDEX IF NOT EXISTS teledeck_referrals_referred
+      pending_reset text, created_at timestamptz NOT NULL DEFAULT now())`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS pending_share jsonb`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_version bigint`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_status text`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_requested_at timestamptz`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_applied_at timestamptz`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS share_error text`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS telegram jsonb`,a`ALTER TABLE teledeck_kid_spaces ADD COLUMN IF NOT EXISTS telegram_reported_at timestamptz`,a`CREATE INDEX IF NOT EXISTS teledeck_referrals_referred
       ON teledeck_referrals (referred_key)`,a`INSERT INTO teledeck_state (id) VALUES (1) ON CONFLICT DO NOTHING`]).catch(a=>{throw E=null,a});try{await Promise.race([E,(0,d.setTimeout)(1e4).then(()=>{throw new g.K("Database connection timed out. Check DATABASE_URL (your Neon connection link) on Render.",503)})])}catch(a){throw E=null,a}return a},"v",0,w,"w",0,async function(a,b,c,d){let e=Math.max(1,Math.floor(Number(d)||1)),[f]=await a`SELECT count(*)::int AS n FROM teledeck_campaign_joins
     WHERE campaign_id=${Number(c)}`,g=Math.max(1,Math.ceil(f.n/10)),h=Math.min(e,g),i=await s(a,Number(c),10,(h-1)*10);return{page:h,pages:g,participants:f.n,leaderboard:i.map((a,c)=>({rank:(h-1)*10+c+1,name:a.name||(a.username?"@"+a.username:"User"),refers:a.refers,me:a.user_key===b.key}))}},"x",0,async function(a){let[b]=await a`SELECT
     (SELECT count(*) FROM teledeck_wallets) AS users,
