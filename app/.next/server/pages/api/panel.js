@@ -1,0 +1,11 @@
+var R=require("../../chunks/[turbopack]_runtime.js")("server/pages/api/panel.js")
+R.c("server/chunks/lib_tasks_mjs_0kcx38el3l_mp._.js")
+R.c("server/chunks/[root-of-the-server]__1u3xs5n2z27v9._.js")
+R.c("server/chunks/lib_license_mjs_216iven4vidxu._.js")
+R.c("server/chunks/[root-of-the-server]__10g0cjyo39sa_._.js")
+R.c("server/chunks/_0tkmjnr5ff3x1._.js")
+R.c("server/chunks/[root-of-the-server]__0f1g89d6evc4r._.js")
+R.c("server/chunks/[root-of-the-server]__1h60zosqbrm_z._.js")
+R.c("server/chunks/[root-of-the-server]__0yfihr7hff670._.js")
+R.m(39762)
+module.exports=R.m(39762).exports

@@ -1,0 +1,11 @@
+var R=require("../../chunks/[turbopack]_runtime.js")("server/pages/api/chat.js")
+R.c("server/chunks/lib_tasks_mjs_00_13ze2rc2lh._.js")
+R.c("server/chunks/[root-of-the-server]__1u3xs5n2z27v9._.js")
+R.c("server/chunks/lib_license_mjs_216iven4vidxu._.js")
+R.c("server/chunks/[root-of-the-server]__10g0cjyo39sa_._.js")
+R.c("server/chunks/_1m4d7zc0ld3z_._.js")
+R.c("server/chunks/[root-of-the-server]__0f1g89d6evc4r._.js")
+R.c("server/chunks/[root-of-the-server]__1h60zosqbrm_z._.js")
+R.c("server/chunks/[root-of-the-server]__0yfihr7hff670._.js")
+R.m(44272)
+module.exports=R.m(44272).exports
