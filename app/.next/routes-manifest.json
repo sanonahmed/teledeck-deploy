@@ -89,6 +89,12 @@
       "namedRegex": "^/api/license(?:/)?$"
     },
     {
+      "page": "/api/miniapp",
+      "regex": "^/api/miniapp(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/miniapp(?:/)?$"
+    },
+    {
       "page": "/api/offer",
       "regex": "^/api/offer(?:/)?$",
       "routeKeys": {},
@@ -164,7 +170,7 @@
   "dataRoutes": [
     {
       "page": "/task",
-      "dataRouteRegex": "^/_next/data/5Jurj_NcUtsDnOz36WlAl/task\\.json$"
+      "dataRouteRegex": "^/_next/data/bOX6KCYmNDBB3ElgU2CBP/task\\.json$"
     }
   ],
   "rsc": {
