@@ -61,7 +61,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/wallet": [
-      "static/chunks/29e84crx7ydg4.js",
+      "static/chunks/3al8r07peb884.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ]
@@ -69,9 +69,9 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/GP8EJbeR_sW2SWzQRJI9h/_buildManifest.js",
-    "static/GP8EJbeR_sW2SWzQRJI9h/_ssgManifest.js",
-    "static/GP8EJbeR_sW2SWzQRJI9h/_clientMiddlewareManifest.js"
+    "static/LZvgr0Zs_QcsD1cbTYxVn/_buildManifest.js",
+    "static/LZvgr0Zs_QcsD1cbTYxVn/_ssgManifest.js",
+    "static/LZvgr0Zs_QcsD1cbTYxVn/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -170,7 +170,7 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/wallet": {
       "otherChunks": [
-        "static/chunks/29e84crx7ydg4.js",
+        "static/chunks/3al8r07peb884.js",
         "static/chunks/33h35rl6_ta6k.js"
       ],
       "runtimeModuleIds": [

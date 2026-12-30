@@ -6,7 +6,7 @@
   "rootMainFiles": [],
   "pages": {
     "/wallet": [
-      "static/chunks/29e84crx7ydg4.js",
+      "static/chunks/3al8r07peb884.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ]
@@ -14,7 +14,7 @@
   "ampFirstPages": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
-    "/wallet": {"otherChunks":["static/chunks/29e84crx7ydg4.js","static/chunks/33h35rl6_ta6k.js"],"runtimeModuleIds":[10783,47640]}
+    "/wallet": {"otherChunks":["static/chunks/3al8r07peb884.js","static/chunks/33h35rl6_ta6k.js"],"runtimeModuleIds":[10783,47640]}
   },
   "chunkLoadingGlobal": "TURBOPACK"
 }
