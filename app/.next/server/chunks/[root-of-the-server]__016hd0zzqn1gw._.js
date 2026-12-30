@@ -37,22 +37,28 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       AND r.referrer_key=j.user_key AND r.created_at>=j.joined_at
     WHERE j.campaign_id=${b}
     GROUP BY j.user_key ORDER BY refers DESC, min(j.joined_at) ASC LIMIT ${c} OFFSET ${d}`}async function v(a){for(let b of(await a`SELECT * FROM teledeck_campaigns
-    WHERE active=true AND ends_at IS NOT NULL AND ends_at<=now()`)){let[c]=await a`SELECT 1 FROM teledeck_campaign_payouts
-      WHERE campaign_id=${b.id} LIMIT 1`;if(c)continue;let d=(await u(a,b.id,1e5,0)).filter(a=>a.refers>=Number(b.min_refers||1));for(let a=d.length-1;a>0;a--){let b=Math.floor(Math.random()*(a+1));[d[a],d[b]]=[d[b],d[a]]}let e=d.slice(0,Number(b.winner_count||1));for(let c=0;c<e.length;c++){let[d]=await a`INSERT INTO teledeck_campaign_payouts
-        (campaign_id,user_key,amount,rank)
-        VALUES (${b.id},${e[c].user_key},${b.reward},${c+1})
-        ON CONFLICT DO NOTHING RETURNING user_key`;d&&await a`INSERT INTO teledeck_wallets(user_key,balance)
-        VALUES (${e[c].user_key},${b.reward})
+    WHERE active=true AND ends_at IS NOT NULL AND ends_at<=now()`)){let c=await a`SELECT * FROM teledeck_campaign_payouts
+      WHERE campaign_id=${b.id} ORDER BY rank`;if(!c.length){let d=(await u(a,b.id,1e5,0)).filter(a=>a.refers>=Number(b.min_refers||1));for(let a=d.length-1;a>0;a--){let b=Math.floor(Math.random()*(a+1));[d[a],d[b]]=[d[b],d[a]]}let e=d.slice(0,Number(b.winner_count||1));for(let c=0;c<e.length;c++)await a`INSERT INTO teledeck_campaign_payouts
+          (campaign_id,user_key,amount,rank,credited)
+          VALUES (${b.id},${e[c].user_key},${b.reward},${c+1},false)
+          ON CONFLICT DO NOTHING`;c=await a`SELECT * FROM teledeck_campaign_payouts
+        WHERE campaign_id=${b.id} ORDER BY rank`}for(let d of c){if(d.credited)continue;let[c]=await a`UPDATE teledeck_campaign_payouts
+        SET credited=true WHERE campaign_id=${b.id}
+          AND user_key=${d.user_key} AND credited=false
+        RETURNING user_key`;c&&await a`INSERT INTO teledeck_wallets(user_key,balance)
+        VALUES (${d.user_key},${d.amount})
         ON CONFLICT(user_key) DO UPDATE
-          SET balance=teledeck_wallets.balance+${b.reward},updated_at=now()`}}}async function w(a){return await v(a).catch(()=>{}),(await a`${L(a)} ORDER BY c.id DESC`).map(m.g)}async function x(a){}async function y(a,b,c=""){await x(a);let[d]=await a`SELECT value FROM teledeck_settings WHERE key=${b}`;return d?.value??c}async function z(a,b,c){return await x(a),await a`INSERT INTO teledeck_settings(key,value) VALUES(${b},${String(c)})
+          SET balance=teledeck_wallets.balance+${d.amount},updated_at=now()`}}}async function w(a){return await v(a).catch(()=>{}),(await a`${L(a)} ORDER BY c.id DESC`).map(m.g)}async function x(a){}async function y(a,b,c=""){await x(a);let[d]=await a`SELECT value FROM teledeck_settings WHERE key=${b}`;return d?.value??c}async function z(a,b,c){return await x(a),await a`INSERT INTO teledeck_settings(key,value) VALUES(${b},${String(c)})
     ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value`,c}async function A(a,b){try{let c=Number(await y(a,"refer_commission_percent","0"));if(!c||c<=0)return 0;let[d]=await a`SELECT referrer_key FROM teledeck_referrals
       WHERE referred_key=${b.user_key} ORDER BY id LIMIT 1`;if(!d||d.referrer_key===b.user_key)return 0;let e=Math.round(Number(b.reward)*c)/100;if(e<=0)return 0;let[f]=b.miniappHost?await a`UPDATE teledeck_miniapp_rewards SET commission=${e}
           WHERE host=${b.miniappHost} AND item_id=${b.miniappItem}
             AND commission=0 RETURNING item_id`:await a`UPDATE teledeck_task_records SET commission=${e}
           WHERE id=${b.id} AND commission=0 RETURNING id`;if(!f)return 0;return await a`INSERT INTO teledeck_wallets(user_key,balance) VALUES(${d.referrer_key},${e})
       ON CONFLICT(user_key) DO UPDATE SET balance=teledeck_wallets.balance+${e},updated_at=now()`,e}catch{return 0}}async function B(a,b,c){await x(a);let[d]=await a`UPDATE teledeck_task_records SET status=${c},decided_at=now()
-    WHERE id=${b} AND status='holding' RETURNING *`;return d?("approved"===c&&(await a`UPDATE teledeck_wallets SET balance=balance+${d.reward},updated_at=now()
-      WHERE user_key=${d.user_key}`,await A(a,d)),d):null}async function C(a){await x(a);let b=await a`SELECT t.*,
+    WHERE id=${b} AND status='holding' RETURNING *`;return d?("approved"===c&&(await a`INSERT INTO teledeck_wallets(user_key,balance)
+      VALUES(${d.user_key},${d.reward})
+      ON CONFLICT(user_key) DO UPDATE SET
+        balance=teledeck_wallets.balance+${d.reward},updated_at=now()`,await A(a,d)),d):null}async function C(a){await x(a);let b=await a`SELECT t.*,
     count(r.id) FILTER (WHERE r.status='holding')::int AS holding_count,
     count(r.id) FILTER (WHERE r.status='approved')::int AS approved_count
     FROM teledeck_tasks t LEFT JOIN teledeck_task_records r ON r.task_id=t.id
@@ -138,10 +144,7 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       telegram_reported_at=CASE WHEN ${!!i} THEN now() ELSE telegram_reported_at END,
       activated_at=COALESCE(activated_at,now()),last_heartbeat=now()
     WHERE id=${g.id} RETURNING *`,k=[];if(j.pending_share&&"enabled"===j.status&&k.push({type:"apply_settings",version:Number(j.share_version),package:j.pending_share}),j.pending_reset&&!d)try{let{tempPassword:a}=(0,h.v)(j.pending_reset,"kid-reset");a&&k.push({type:"admin_password_reset",tempPassword:a})}catch{}return{status:j.status,features:(0,n.normalizeFeatures)(j.features),name:j.name,boundUrl:j.bound_url,commands:k}},"Mm",0,async function(a,b){let[c]=await a`UPDATE teledeck_kid_spaces
-    SET bound_url=NULL,activated_at=NULL WHERE id=${Number(b)} RETURNING *`;if(!c)throw new g.K("Kid space not found.",404);return{space:(0,n.shapeKidSpace)(c),spaces:await D(a)}},"Ni",0,async function(a,b){for(let c of(await x(a),await a`UPDATE teledeck_task_records SET status='approved',decided_at=now()
-    WHERE user_key=${b.key} AND status='holding' AND release_at<=now()
-    RETURNING *`))await a`UPDATE teledeck_wallets SET balance=balance+${c.reward},updated_at=now()
-      WHERE user_key=${b.key}`,await A(a,c);let[c]=await a`SELECT
+    SET bound_url=NULL,activated_at=NULL WHERE id=${Number(b)} RETURNING *`;if(!c)throw new g.K("Kid space not found.",404);return{space:(0,n.shapeKidSpace)(c),spaces:await D(a)}},"Ni",0,async function(a,b){await x(a);let[c]=await a`SELECT
     coalesce(sum(reward) FILTER (WHERE status='holding'),0)::float AS holding,
     coalesce(sum(reward) FILTER (WHERE status='approved'),0)::float AS earned,
     count(*) FILTER (WHERE status IN ('holding','approved'))::int AS done
@@ -155,7 +158,12 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       amount_bdt::float AS amount,
       amount_usd::float AS amount_usd,hold_until,created_at,settled_at
     FROM teledeck_miniapp_rewards WHERE user_key=${b}
-    ORDER BY (status='hold') DESC,created_at DESC LIMIT 30`,e=await H(a).catch(()=>({}));return{holdingBalance:c.holding,totalEarned:c.earned,tasksDone:c.done,rewardAmounts:Object.entries(e).map(([a,b])=>({key:a,label:(0,k.C)(a),amount:b})),records:d.map(a=>({id:"miniapp:"+a.item_id,title:(a.task_type?(0,k.C)(a.task_type)+" · ":"")+((0,k.O)(a.label)||"Mini App task"),status:"hold"===a.status?"holding":"accepted"===a.status?"approved":"rejected",reward:a.amount,amountUsd:a.amount_usd,createdAt:a.created_at,releaseAt:a.hold_until,settledAt:a.settled_at}))}})(a,b.key).catch(()=>({holdingBalance:0,totalEarned:0,tasksDone:0,records:[]}));return{holdingBalance:c.holding+e.holdingBalance,totalEarned:c.earned+e.totalEarned,tasksDone:c.done+e.tasksDone,rewardAmounts:e.rewardAmounts||[],taskRecords:[...e.records,...d.map(a=>({id:Number(a.id),title:a.title,status:a.status,reward:a.reward,createdAt:a.created_at,releaseAt:a.release_at}))].slice(0,30)}},"Nw",0,async function(){if(!process.env.DATABASE_URL)throw new g.K("Set DATABASE_URL (your Neon connection link) on the server.",503);let a=(0,e.neon)(process.env.DATABASE_URL);K??=a.transaction([a`CREATE TABLE IF NOT EXISTS teledeck_state (
+    ORDER BY (status='hold') DESC,created_at DESC LIMIT 30`,e=await H(a).catch(()=>({}));return{holdingBalance:c.holding,totalEarned:c.earned,tasksDone:c.done,rewardAmounts:Object.entries(e).map(([a,b])=>({key:a,label:(0,k.C)(a),amount:b})),records:d.map(a=>({id:"miniapp:"+a.item_id,title:(a.task_type?(0,k.C)(a.task_type)+" · ":"")+((0,k.O)(a.label)||"Mini App task"),status:"hold"===a.status?"holding":"accepted"===a.status?"approved":"rejected",reward:a.amount,amountUsd:a.amount_usd,createdAt:a.created_at,releaseAt:a.hold_until,settledAt:a.settled_at}))}})(a,b.key).catch(()=>({holdingBalance:0,totalEarned:0,tasksDone:0,records:[]})),[f]=await a`SELECT
+    (SELECT coalesce(sum(amount),0) FROM teledeck_campaign_payouts
+      WHERE user_key=${b.key})::float AS offer_earned,
+    (SELECT coalesce(sum(r.commission),0) FROM teledeck_miniapp_rewards r
+      JOIN teledeck_referrals f ON f.referred_key=r.user_key
+      WHERE f.referrer_key=${b.key})::float AS commission_earned`.catch(()=>[{offer_earned:0,commission_earned:0}]);return{holdingBalance:c.holding+e.holdingBalance,totalEarned:c.earned+e.totalEarned+Number(f?.offer_earned||0)+Number(f?.commission_earned||0),tasksDone:c.done+e.tasksDone,rewardAmounts:e.rewardAmounts||[],taskRecords:[...e.records,...d.map(a=>({id:Number(a.id),title:a.title,status:a.status,reward:a.reward,createdAt:a.created_at,releaseAt:a.release_at}))].slice(0,30)}},"Nw",0,async function(){if(!process.env.DATABASE_URL)throw new g.K("Set DATABASE_URL (your Neon connection link) on the server.",503);let a=(0,e.neon)(process.env.DATABASE_URL);K??=a.transaction([a`CREATE TABLE IF NOT EXISTS teledeck_state (
       id int PRIMARY KEY CHECK(id=1), payload text,
       attempts int NOT NULL DEFAULT 0, window_start timestamptz DEFAULT now(),
       lease uuid, lease_until timestamptz)`,a`CREATE TABLE IF NOT EXISTS teledeck_chat_limits (
@@ -194,7 +202,8 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       campaign_id bigint NOT NULL REFERENCES teledeck_campaigns(id) ON DELETE CASCADE,
       user_key text NOT NULL, amount numeric(14,2) NOT NULL, rank int NOT NULL,
       created_at timestamptz NOT NULL DEFAULT now(),
-      PRIMARY KEY (campaign_id,user_key))`,a`CREATE TABLE IF NOT EXISTS teledeck_tasks (
+      PRIMARY KEY (campaign_id,user_key))`,a`ALTER TABLE teledeck_campaign_payouts
+      ADD COLUMN IF NOT EXISTS credited boolean NOT NULL DEFAULT true`,a`CREATE TABLE IF NOT EXISTS teledeck_tasks (
       id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
       title text NOT NULL, button_text text NOT NULL,
       success_text text NOT NULL DEFAULT '', approve_text text NOT NULL DEFAULT '',
@@ -268,7 +277,7 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
     (SELECT COALESCE(sum(balance),0) FROM teledeck_wallets) AS balances,
     COALESCE(sum(amount) FILTER (WHERE status='pending'),0) AS pending,
     COALESCE(sum(amount) FILTER (WHERE status='paid'),0) AS paid
-    FROM teledeck_withdrawals`;return{withdrawals:b.map(l.f),users:Number(c.users),balances:Number(c.balances),pending:Number(c.pending),paid:Number(c.paid)}},"Z0",0,async function(a,b,{method:c,account:d,amount:e}){let f=await t(a);if(!(0,l.Y)(new Date,f))throw new g.K("উত্তোলন শুধুমাত্র প্রতি শুক্রবার সকাল ৬টা থেকে বিকেল ৫টা পর্যন্ত করা যাবে।",400);let{fee:h,net:i}=(0,l.I)(e,f);await s(a,b);let[j]=await a`UPDATE teledeck_wallets
+    FROM teledeck_withdrawals`;return{withdrawals:b.map(l.f),users:Number(c.users),balances:Number(c.balances),pending:Number(c.pending),paid:Number(c.paid)}},"Z0",0,async function(a,b,{method:c,account:d,amount:e}){let f=await t(a);if(!(0,l.Y)(new Date,f))throw new g.K("এখন উত্তোলন বন্ধ আছে। নির্ধারিত দিন ও সময়ে আবার চেষ্টা করুন।",400);let{fee:h,net:i}=(0,l.I)(e,f);await s(a,b);let[j]=await a`UPDATE teledeck_wallets
     SET balance=balance-${e},updated_at=now()
     WHERE user_key=${b.key} AND balance>=${e} RETURNING balance`;if(!j)throw new g.K("Insufficient balance for this withdrawal.",400);try{let[f]=await a`INSERT INTO teledeck_withdrawals
       (user_key,amount,fee,net_amount,method,account)
@@ -315,8 +324,10 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
           ELSE teledeck_miniapp_items.status END,
         updated_at=now()`},"cc",0,r,"d5",0,async function(a,b,c){if(!["paid","rejected"].includes(c))throw new g.K("Invalid decision.");let[d]=await a`UPDATE teledeck_withdrawals
     SET status=${c},decided_at=now()
-    WHERE id=${b} AND status='pending' RETURNING *`;if(!d)throw new g.K("This withdrawal was already decided.",409);return"rejected"===c&&await a`UPDATE teledeck_wallets SET balance=balance+${d.amount},updated_at=now()
-      WHERE user_key=${d.user_key}`,(0,l.f)(d)},"dJ",0,async function(a){return await x(a),a`SELECT * FROM teledeck_tasks WHERE active ORDER BY id`},"eF",0,async function(a,{id:b,name:c,status:d,features:e}){let[f]=await a`SELECT * FROM teledeck_kid_spaces WHERE id=${Number(b)}`;if(!f)throw new g.K("Kid space not found.",404);let h=["enabled","disabled"].includes(d)?d:f.status,[i]=await a`UPDATE teledeck_kid_spaces SET
+    WHERE id=${b} AND status='pending' RETURNING *`;if(!d)throw new g.K("This withdrawal was already decided.",409);return"rejected"===c&&await a`INSERT INTO teledeck_wallets(user_key,balance)
+      VALUES(${d.user_key},${d.amount})
+      ON CONFLICT(user_key) DO UPDATE SET
+        balance=teledeck_wallets.balance+${d.amount},updated_at=now()`,(0,l.f)(d)},"dJ",0,async function(a){return await x(a),a`SELECT * FROM teledeck_tasks WHERE active ORDER BY id`},"eF",0,async function(a,{id:b,name:c,status:d,features:e}){let[f]=await a`SELECT * FROM teledeck_kid_spaces WHERE id=${Number(b)}`;if(!f)throw new g.K("Kid space not found.",404);let h=["enabled","disabled"].includes(d)?d:f.status,[i]=await a`UPDATE teledeck_kid_spaces SET
       name=${void 0===c?f.name:(0,n.cleanKidName)(c)},
       status=${h},
       features=${JSON.stringify((0,n.normalizeFeatures)(e??f.features))}::jsonb

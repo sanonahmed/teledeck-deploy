@@ -19,7 +19,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/account": [
-      "static/chunks/0pi_u3zc1tnog.js",
+      "static/chunks/31vxi6rqqev56.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
@@ -61,7 +61,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/wallet": [
-      "static/chunks/0tjt5xa2fn87n.js",
+      "static/chunks/29e84crx7ydg4.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ]
@@ -69,16 +69,16 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/9Yz2K0ILYFnkibc11u80S/_buildManifest.js",
-    "static/9Yz2K0ILYFnkibc11u80S/_ssgManifest.js",
-    "static/9Yz2K0ILYFnkibc11u80S/_clientMiddlewareManifest.js"
+    "static/Zncf_09aSaUKJX4h2kJNC/_buildManifest.js",
+    "static/Zncf_09aSaUKJX4h2kJNC/_ssgManifest.js",
+    "static/Zncf_09aSaUKJX4h2kJNC/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
     "/account": {
       "otherChunks": [
-        "static/chunks/0pi_u3zc1tnog.js",
+        "static/chunks/31vxi6rqqev56.js",
         "static/chunks/33h35rl6_ta6k.js"
       ],
       "runtimeModuleIds": [
@@ -170,7 +170,7 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/wallet": {
       "otherChunks": [
-        "static/chunks/0tjt5xa2fn87n.js",
+        "static/chunks/29e84crx7ydg4.js",
         "static/chunks/33h35rl6_ta6k.js"
       ],
       "runtimeModuleIds": [
