@@ -10,7 +10,7 @@
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/1du90c73ayibj.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/0ia3_7a1v6qy4.css",
+      "static/chunks/3bg59yxp1oa9c.css",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/_error": [
@@ -19,20 +19,20 @@
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/account": [
-      "static/chunks/2odgk3iw5_lfa.js",
+      "static/chunks/1ss595xu81lib.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/admin": [
       "static/chunks/3ue7p8915ozuz.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/0ya11810eb3mp.js",
+      "static/chunks/1ck2ooolb16md.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/bots": [
       "static/chunks/2gdf60irx3-ur.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/0ya11810eb3mp.js",
+      "static/chunks/1ck2ooolb16md.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/offer": [
@@ -61,7 +61,7 @@
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/wallet": [
-      "static/chunks/3b3cr-50l9hb2.js",
+      "static/chunks/0tjt5xa2fn87n.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ]
@@ -69,16 +69,16 @@
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/HbOmToh76WrkORjKwXR82/_buildManifest.js",
-    "static/HbOmToh76WrkORjKwXR82/_ssgManifest.js",
-    "static/HbOmToh76WrkORjKwXR82/_clientMiddlewareManifest.js"
+    "static/DhKPCMwmWIcKhXRecHzQF/_buildManifest.js",
+    "static/DhKPCMwmWIcKhXRecHzQF/_ssgManifest.js",
+    "static/DhKPCMwmWIcKhXRecHzQF/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
     "/account": {
       "otherChunks": [
-        "static/chunks/2odgk3iw5_lfa.js",
+        "static/chunks/1ss595xu81lib.js",
         "static/chunks/33h35rl6_ta6k.js"
       ],
       "runtimeModuleIds": [
@@ -90,7 +90,7 @@
       "otherChunks": [
         "static/chunks/3ue7p8915ozuz.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/0ya11810eb3mp.js"
+        "static/chunks/1ck2ooolb16md.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -101,7 +101,7 @@
       "otherChunks": [
         "static/chunks/2gdf60irx3-ur.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/0ya11810eb3mp.js"
+        "static/chunks/1ck2ooolb16md.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -170,7 +170,7 @@
     },
     "/wallet": {
       "otherChunks": [
-        "static/chunks/3b3cr-50l9hb2.js",
+        "static/chunks/0tjt5xa2fn87n.js",
         "static/chunks/33h35rl6_ta6k.js"
       ],
       "runtimeModuleIds": [
@@ -184,7 +184,7 @@
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/1du90c73ayibj.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/0ia3_7a1v6qy4.css"
+        "static/chunks/3bg59yxp1oa9c.css"
       ],
       "runtimeModuleIds": [
         10783,
