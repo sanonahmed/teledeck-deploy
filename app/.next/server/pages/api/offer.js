@@ -2,7 +2,7 @@ var R=require("../../chunks/[turbopack]_runtime.js")("server/pages/api/offer.js"
 R.c("server/chunks/[root-of-the-server]__1hy9aq6iw19zs._.js")
 R.c("server/chunks/lib_license_mjs_216iven4vidxu._.js")
 R.c("server/chunks/lib_0ikd-uj54w6gn._.js")
-R.c("server/chunks/[root-of-the-server]__103b2j8p0ytxo._.js")
+R.c("server/chunks/[root-of-the-server]__09okmr7--kld1._.js")
 R.c("server/chunks/[root-of-the-server]__10g0cjyo39sa_._.js")
 R.c("server/chunks/[root-of-the-server]__0f1g89d6evc4r._.js")
 R.c("server/chunks/_0nr22ehk5buhv._.js")
