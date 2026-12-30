@@ -13,6 +13,7 @@
   "/api/miniapp-frame/[...path]": "pages/api/miniapp-frame/[...path].js",
   "/api/offer": "pages/api/offer.js",
   "/api/panel": "pages/api/panel.js",
+  "/api/presence": "pages/api/presence.js",
   "/api/setup": "pages/api/setup.js",
   "/api/space-status": "pages/api/space-status.js",
   "/api/wallet": "pages/api/wallet.js",

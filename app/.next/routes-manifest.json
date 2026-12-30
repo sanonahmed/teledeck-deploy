@@ -148,6 +148,12 @@
       "namedRegex": "^/api/panel(?:/)?$"
     },
     {
+      "page": "/api/presence",
+      "regex": "^/api/presence(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/presence(?:/)?$"
+    },
+    {
       "page": "/api/setup",
       "regex": "^/api/setup(?:/)?$",
       "routeKeys": {},
@@ -211,7 +217,7 @@
   "dataRoutes": [
     {
       "page": "/task",
-      "dataRouteRegex": "^/_next/data/Qd5\\-K0\\-\\-CTEuFsLbwgMwp/task\\.json$"
+      "dataRouteRegex": "^/_next/data/HbOmToh76WrkORjKwXR82/task\\.json$"
     }
   ],
   "rsc": {

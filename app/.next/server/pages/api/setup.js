@@ -1,10 +1,10 @@
 var R=require("../../chunks/[turbopack]_runtime.js")("server/pages/api/setup.js")
-R.c("server/chunks/[root-of-the-server]__1s0jayqdz4r92._.js")
+R.c("server/chunks/[root-of-the-server]__0m62qkvtmgl5o._.js")
 R.c("server/chunks/[root-of-the-server]__10g0cjyo39sa_._.js")
 R.c("server/chunks/lib_0ikd-uj54w6gn._.js")
 R.c("server/chunks/_0avemlai0ab1j._.js")
 R.c("server/chunks/[root-of-the-server]__0f1g89d6evc4r._.js")
-R.c("server/chunks/[root-of-the-server]__09okmr7--kld1._.js")
+R.c("server/chunks/[root-of-the-server]__1si_lril1vi5l._.js")
 R.c("server/chunks/lib_license_mjs_216iven4vidxu._.js")
 R.m(60358)
 module.exports=R.m(60358).exports
