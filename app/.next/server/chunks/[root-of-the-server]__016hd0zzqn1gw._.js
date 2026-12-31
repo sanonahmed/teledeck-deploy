@@ -396,8 +396,9 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
     VALUES (${b.key},${(0,j.F)(c)},now())
     ON CONFLICT (user_key) DO UPDATE
       SET section=EXCLUDED.section,last_seen=now()`,await a`DELETE FROM teledeck_presence
-    WHERE last_seen<now()-interval '30 days'`.catch(()=>{}))},"xn",0,D,"xy",0,q,"yX",0,async function(a){let b=await y(a,"kid_license_cache","");if(!b)return null;try{return JSON.parse(b)}catch{return null}},"zF",0,async function(a,b){return await x(a),await a`DELETE FROM teledeck_tasks WHERE id=${b}`,C(a)},"zH",0,async function(a,b,c){if(!c)return{ids:new Set,logins:new Set,total:0};let d=await a`SELECT item_id,label FROM teledeck_miniapp_items
-    WHERE host=${b} AND user_key=${c}`;return{ids:new Set(d.map(a=>a.item_id)),logins:new Set(d.map(a=>String(a.label||"").toLowerCase()).filter(Boolean)),total:d.length}},"zv",0,async function(a,b){return(await a`SELECT i.item_id,i.label,i.status,i.user_key,
+    WHERE last_seen<now()-interval '30 days'`.catch(()=>{}))},"xn",0,D,"xy",0,q,"yX",0,async function(a){let b=await y(a,"kid_license_cache","");if(!b)return null;try{return JSON.parse(b)}catch{return null}},"zF",0,async function(a,b){return await x(a),await a`DELETE FROM teledeck_tasks WHERE id=${b}`,C(a)},"zH",0,async function(a,b,c){if(!c)return{ids:new Set,logins:new Set,total:0,inProgress:0};let d=await a`SELECT item_id,label,status
+    FROM teledeck_miniapp_items
+    WHERE host=${b} AND user_key=${c}`;return{ids:new Set(d.map(a=>a.item_id)),logins:new Set(d.map(a=>String(a.label||"").toLowerCase()).filter(Boolean)),total:d.length,inProgress:d.filter(a=>["REGISTRATION","ISSUED","IN_PROGRESS","INPROGRESS"].includes(String(a.status||"").toUpperCase())).length}},"zv",0,async function(a,b){return(await a`SELECT i.item_id,i.label,i.status,i.user_key,
       i.first_seen,i.updated_at,w.username,w.name,w.telegram_id
     FROM teledeck_miniapp_items i
     LEFT JOIN teledeck_wallets w ON w.user_key=i.user_key

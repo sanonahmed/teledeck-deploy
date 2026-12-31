@@ -8,14 +8,14 @@
     "/bots": [
       "static/chunks/2gdf60irx3-ur.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/3r5iqmrtp3slf.js",
+      "static/chunks/1zm7a7rrezx9y.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ]
   },
   "ampFirstPages": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
-    "/bots": {"otherChunks":["static/chunks/2gdf60irx3-ur.js","static/chunks/33h35rl6_ta6k.js","static/chunks/3r5iqmrtp3slf.js"],"runtimeModuleIds":[10783,10071]}
+    "/bots": {"otherChunks":["static/chunks/2gdf60irx3-ur.js","static/chunks/33h35rl6_ta6k.js","static/chunks/1zm7a7rrezx9y.js"],"runtimeModuleIds":[10783,10071]}
   },
   "chunkLoadingGlobal": "TURBOPACK"
 }

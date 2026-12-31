@@ -10,7 +10,7 @@
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/1du90c73ayibj.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/1h_z30rwl43hh.css",
+      "static/chunks/1z05g-zbq3m98.css",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/_error": [
@@ -26,13 +26,13 @@
     "/admin": [
       "static/chunks/3ue7p8915ozuz.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/3r5iqmrtp3slf.js",
+      "static/chunks/1zm7a7rrezx9y.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/bots": [
       "static/chunks/2gdf60irx3-ur.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/3r5iqmrtp3slf.js",
+      "static/chunks/1zm7a7rrezx9y.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/offer": [
@@ -69,9 +69,9 @@
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/rNFb9_a4m8n_7oZmvdWvz/_buildManifest.js",
-    "static/rNFb9_a4m8n_7oZmvdWvz/_ssgManifest.js",
-    "static/rNFb9_a4m8n_7oZmvdWvz/_clientMiddlewareManifest.js"
+    "static/VHJz1ZcURY5r8z4jQDuzj/_buildManifest.js",
+    "static/VHJz1ZcURY5r8z4jQDuzj/_ssgManifest.js",
+    "static/VHJz1ZcURY5r8z4jQDuzj/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -90,7 +90,7 @@
       "otherChunks": [
         "static/chunks/3ue7p8915ozuz.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/3r5iqmrtp3slf.js"
+        "static/chunks/1zm7a7rrezx9y.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -101,7 +101,7 @@
       "otherChunks": [
         "static/chunks/2gdf60irx3-ur.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/3r5iqmrtp3slf.js"
+        "static/chunks/1zm7a7rrezx9y.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -184,7 +184,7 @@
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/1du90c73ayibj.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/1h_z30rwl43hh.css"
+        "static/chunks/1z05g-zbq3m98.css"
       ],
       "runtimeModuleIds": [
         10783,
