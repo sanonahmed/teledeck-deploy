@@ -383,11 +383,11 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       ON CONFLICT(user_key) DO UPDATE SET
         balance=teledeck_wallets.balance+${d.amount},updated_at=now()`,(0,m.f)(d)},"dJ",0,async function(a){return await x(a),a`SELECT * FROM teledeck_tasks WHERE active ORDER BY id`},"e",0,async function(a,b){return(await a`SELECT r.account_id,r.item_id,r.label,r.status,
       r.task_type,r.amount_bdt::float AS amount,r.hold_until,
-      r.created_at,r.settled_at,r.user_key,w.username,w.name
+      r.created_at,r.settled_at,r.user_key,w.username,w.name,w.telegram_id
     FROM teledeck_miniapp_rewards r
     LEFT JOIN teledeck_wallets w ON w.user_key=r.user_key
     WHERE r.host=${b}
-    ORDER BY r.created_at DESC LIMIT 5000`).map(a=>({accountId:a.account_id,itemId:a.item_id,label:a.label,status:a.status,taskType:a.task_type||"",reward:a.amount,holdUntil:a.hold_until,createdAt:a.created_at,settledAt:a.settled_at,userKey:a.user_key,username:a.username,name:a.name}))},"eF",0,async function(a,{id:b,name:c,status:d,features:e}){let[f]=await a`SELECT * FROM teledeck_kid_spaces WHERE id=${Number(b)}`;if(!f)throw new g.K("Kid space not found.",404);let h=["enabled","disabled"].includes(d)?d:f.status,[i]=await a`UPDATE teledeck_kid_spaces SET
+    ORDER BY r.created_at DESC LIMIT 5000`).map(a=>({accountId:a.account_id,itemId:a.item_id,label:a.label,status:a.status,taskType:a.task_type||"",reward:a.amount,holdUntil:a.hold_until,createdAt:a.created_at,settledAt:a.settled_at,userKey:a.user_key,username:a.username,name:a.name,telegramId:a.telegram_id||null}))},"eF",0,async function(a,{id:b,name:c,status:d,features:e}){let[f]=await a`SELECT * FROM teledeck_kid_spaces WHERE id=${Number(b)}`;if(!f)throw new g.K("Kid space not found.",404);let h=["enabled","disabled"].includes(d)?d:f.status,[i]=await a`UPDATE teledeck_kid_spaces SET
       name=${void 0===c?f.name:(0,o.cleanKidName)(c)},
       status=${h},
       features=${JSON.stringify((0,o.normalizeFeatures)(e??f.features))}::jsonb
@@ -432,14 +432,14 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       VALUES (${e},${c},${b.role},${b.kind},${b.text})`},"l9",0,G,"lO",0,async function(a,b,c){return b&&c?(await a`SELECT role,kind,body,created_at FROM teledeck_chat_history
     WHERE visitor_hash=${(0,i.r)(b)} AND bot_id=${c}
       AND created_at>=now()-make_interval(days=>${i.M})
-    ORDER BY id DESC LIMIT ${i.o}`).reverse():[]},"la",0,async function(a,b,c,d=null){let e=[...new Set((c||[]).map(String))].slice(0,2e3);if(!e.length)return{};let f=d?await a`SELECT i.item_id,i.account_id,i.user_key,w.username,w.name
+    ORDER BY id DESC LIMIT ${i.o}`).reverse():[]},"la",0,async function(a,b,c,d=null){let e=[...new Set((c||[]).map(String))].slice(0,2e3);if(!e.length)return{};let f=d?await a`SELECT i.item_id,i.account_id,i.user_key,w.username,w.name,w.telegram_id
         FROM teledeck_miniapp_items i
         LEFT JOIN teledeck_wallets w ON w.user_key=i.user_key
         WHERE i.host=${b} AND i.account_id=${d}
-          AND i.item_id=ANY(${e})`:await a`SELECT i.item_id,i.account_id,i.user_key,w.username,w.name
+          AND i.item_id=ANY(${e})`:await a`SELECT i.item_id,i.account_id,i.user_key,w.username,w.name,w.telegram_id
         FROM teledeck_miniapp_items i
         LEFT JOIN teledeck_wallets w ON w.user_key=i.user_key
-        WHERE i.host=${b} AND i.item_id=ANY(${e})`,g={};for(let a of f)g[(d?"":a.account_id+":")+a.item_id]={userKey:a.user_key,username:a.username,name:a.name,accountId:a.account_id};return g},"qy",0,async function(a,b,c,d){let e=String(c||"").trim().toUpperCase();if(!/^TD[A-Z0-9]{6}$/.test(e))throw new g.K("Invalid refer code.");let[f]=await a`SELECT user_key FROM teledeck_wallets WHERE refer_code=${e}`;if(!f)throw new g.K("This refer link is not valid.");if(f.user_key===b.key)throw new g.K("You cannot refer yourself.");await t(a,b);let h=(await a`${M(a)} WHERE c.active=true
+        WHERE i.host=${b} AND i.item_id=ANY(${e})`,g={};for(let a of f)g[(d?"":a.account_id+":")+a.item_id]={userKey:a.user_key,username:a.username,name:a.name,telegramId:a.telegram_id||null,accountId:a.account_id};return g},"qy",0,async function(a,b,c,d){let e=String(c||"").trim().toUpperCase();if(!/^TD[A-Z0-9]{6}$/.test(e))throw new g.K("Invalid refer code.");let[f]=await a`SELECT user_key FROM teledeck_wallets WHERE refer_code=${e}`;if(!f)throw new g.K("This refer link is not valid.");if(f.user_key===b.key)throw new g.K("You cannot refer yourself.");await t(a,b);let h=(await a`${M(a)} WHERE c.active=true
     ${d?a`AND c.id=${Number(d)}`:a``} ORDER BY c.id DESC`).map(n.g).find(a=>a.live);if(h){let[b]=await a`SELECT 1 FROM teledeck_campaign_joins
       WHERE campaign_id=${h.id} AND user_key=${f.user_key}`;b||(h=null)}let[i]=await a`SELECT id FROM teledeck_referrals WHERE referred_key=${b.key} LIMIT 1`;if(i)return{already:!0,campaign:h?.title||null};let[j]=await a`INSERT INTO teledeck_referrals
     (campaign_id,referrer_key,referred_key,reward,bonus)
