@@ -1,7 +1,7 @@
 var R=require("../../chunks/[turbopack]_runtime.js")("server/pages/api/panel.js")
 R.c("server/chunks/[root-of-the-server]__0u1rvilkb8o_n._.js")
 R.c("server/chunks/lib_0ikd-uj54w6gn._.js")
-R.c("server/chunks/_1nak48vdbt1gx._.js")
+R.c("server/chunks/_0gf492n-g1vti._.js")
 R.c("server/chunks/lib_isolation_mjs_0ujyp_rdzc8kq._.js")
 R.c("server/chunks/lib_1t3yd_blf3vji._.js")
 R.c("server/chunks/[root-of-the-server]__0f1g89d6evc4r._.js")

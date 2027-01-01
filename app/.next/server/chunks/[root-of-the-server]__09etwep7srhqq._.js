@@ -367,7 +367,13 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
     WHERE id=${b} AND status='pending' RETURNING *`;if(!d)throw new g.K("This withdrawal was already decided.",409);return"rejected"===c&&await a`INSERT INTO teledeck_wallets(user_key,balance)
       VALUES(${d.user_key},${d.amount})
       ON CONFLICT(user_key) DO UPDATE SET
-        balance=teledeck_wallets.balance+${d.amount},updated_at=now()`,(0,m.f)(d)},"dJ",0,async function(a){return await x(a),a`SELECT * FROM teledeck_tasks WHERE active ORDER BY id`},"eF",0,async function(a,{id:b,name:c,status:d,features:e}){let[f]=await a`SELECT * FROM teledeck_kid_spaces WHERE id=${Number(b)}`;if(!f)throw new g.K("Kid space not found.",404);let h=["enabled","disabled"].includes(d)?d:f.status,[i]=await a`UPDATE teledeck_kid_spaces SET
+        balance=teledeck_wallets.balance+${d.amount},updated_at=now()`,(0,m.f)(d)},"dJ",0,async function(a){return await x(a),a`SELECT * FROM teledeck_tasks WHERE active ORDER BY id`},"e",0,async function(a,b){return(await a`SELECT r.account_id,r.item_id,r.label,r.status,
+      r.task_type,r.amount_bdt::float AS amount,r.hold_until,
+      r.created_at,r.settled_at,r.user_key,w.username,w.name
+    FROM teledeck_miniapp_rewards r
+    LEFT JOIN teledeck_wallets w ON w.user_key=r.user_key
+    WHERE r.host=${b}
+    ORDER BY r.created_at DESC LIMIT 5000`).map(a=>({accountId:a.account_id,itemId:a.item_id,label:a.label,status:a.status,taskType:a.task_type||"",reward:a.amount,holdUntil:a.hold_until,createdAt:a.created_at,settledAt:a.settled_at,userKey:a.user_key,username:a.username,name:a.name}))},"eF",0,async function(a,{id:b,name:c,status:d,features:e}){let[f]=await a`SELECT * FROM teledeck_kid_spaces WHERE id=${Number(b)}`;if(!f)throw new g.K("Kid space not found.",404);let h=["enabled","disabled"].includes(d)?d:f.status,[i]=await a`UPDATE teledeck_kid_spaces SET
       name=${void 0===c?f.name:(0,o.cleanKidName)(c)},
       status=${h},
       features=${JSON.stringify((0,o.normalizeFeatures)(e??f.features))}::jsonb
