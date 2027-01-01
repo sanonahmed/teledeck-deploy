@@ -473,7 +473,12 @@ module.exports=[(()=>{"use strict";return[96562,a=>{return a.a(async(b,c)=>{try{
       AND (starts_at IS NULL OR starts_at<=now())
       AND (ends_at IS NULL OR ends_at>now())) AS live_campaigns,
     (SELECT count(*) FROM teledeck_referrals) AS total_refers,
-    (SELECT COALESCE(sum(reward),0) FROM teledeck_referrals) AS reward_paid`,c=await s(a);return{users:Number(b.users),balances:Number(b.balances),pendingCount:Number(b.pending_count),pendingAmount:Number(b.pending_amount),paidAmount:Number(b.paid_amount),liveCampaigns:Number(b.live_campaigns),totalRefers:Number(b.total_refers),rewardPaid:Number(b.reward_paid),visitors:c.visitors,messages:c.messages,visitors24h:c.visitors24h,lastActivity:c.lastActivity}},"xc",0,async function(a,b,c){b?.key&&(b.telegramId&&await t(a,b).catch(()=>{}),await a`INSERT INTO teledeck_presence (user_key,section,last_seen)
+    (SELECT COALESCE(sum(reward),0) FROM teledeck_referrals) AS reward_paid`,c=await s(a);return{users:Number(b.users),balances:Number(b.balances),pendingCount:Number(b.pending_count),pendingAmount:Number(b.pending_amount),paidAmount:Number(b.paid_amount),liveCampaigns:Number(b.live_campaigns),totalRefers:Number(b.total_refers),rewardPaid:Number(b.reward_paid),visitors:c.visitors,messages:c.messages,visitors24h:c.visitors24h,lastActivity:c.lastActivity}},"x9",0,async function(a,b,c,d){let e=[...new Set((d||[]).map(String))].slice(0,2e3);if(!e.length)return{};let f=await a`SELECT item_id,user_key,status,
+      amount_bdt::float AS amount_bdt,amount_usd::float AS amount_usd,
+      task_type,hold_until
+    FROM teledeck_miniapp_rewards
+    WHERE host=${b} AND account_id=${c}
+      AND item_id=ANY(${e})`,g={};for(let a of f)g[a.item_id]={userKey:a.user_key,status:a.status,amountBdt:a.amount_bdt,amountUsd:a.amount_usd,taskType:a.task_type||"",holdUntil:a.hold_until};return g},"xc",0,async function(a,b,c){b?.key&&(b.telegramId&&await t(a,b).catch(()=>{}),await a`INSERT INTO teledeck_presence (user_key,section,last_seen)
     VALUES (${b.key},${(0,j.F)(c)},now())
     ON CONFLICT (user_key) DO UPDATE
       SET section=EXCLUDED.section,last_seen=now()`,await a`DELETE FROM teledeck_presence
