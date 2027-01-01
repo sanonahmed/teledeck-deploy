@@ -6,7 +6,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/_app": [
-      "static/chunks/18-zl8f2lk4sa.js",
+      "static/chunks/1rqmosh3xpoip.js",
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/1du90c73ayibj.js",
@@ -26,13 +26,13 @@ globalThis.__BUILD_MANIFEST = {
     "/admin": [
       "static/chunks/1ml8gue1w_nu5.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/3hf-v-owp113c.js",
+      "static/chunks/1r0hnxpxqusv2.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/bots": [
       "static/chunks/2osjs2iey50vk.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/3hf-v-owp113c.js",
+      "static/chunks/1r0hnxpxqusv2.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/offer": [
@@ -69,9 +69,9 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/cNlCbVAQMQBduYOORQbHU/_buildManifest.js",
-    "static/cNlCbVAQMQBduYOORQbHU/_ssgManifest.js",
-    "static/cNlCbVAQMQBduYOORQbHU/_clientMiddlewareManifest.js"
+    "static/Q9lNsLHx1ihCNtIFJS4Lz/_buildManifest.js",
+    "static/Q9lNsLHx1ihCNtIFJS4Lz/_ssgManifest.js",
+    "static/Q9lNsLHx1ihCNtIFJS4Lz/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -90,7 +90,7 @@ globalThis.__BUILD_MANIFEST = {
       "otherChunks": [
         "static/chunks/1ml8gue1w_nu5.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/3hf-v-owp113c.js"
+        "static/chunks/1r0hnxpxqusv2.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -101,7 +101,7 @@ globalThis.__BUILD_MANIFEST = {
       "otherChunks": [
         "static/chunks/2osjs2iey50vk.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/3hf-v-owp113c.js"
+        "static/chunks/1r0hnxpxqusv2.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -180,7 +180,7 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/_app": {
       "otherChunks": [
-        "static/chunks/18-zl8f2lk4sa.js",
+        "static/chunks/1rqmosh3xpoip.js",
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/33h35rl6_ta6k.js",
         "static/chunks/1du90c73ayibj.js",
