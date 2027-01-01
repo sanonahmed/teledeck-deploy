@@ -10,7 +10,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/34iadwiy_k_kf.js",
       "static/chunks/1du90c73ayibj.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/1z05g-zbq3m98.css",
+      "static/chunks/27602mw6lyyyb.css",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/_error": [
@@ -24,15 +24,15 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/admin": [
-      "static/chunks/3ue7p8915ozuz.js",
+      "static/chunks/0jlpz4_5576l9.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/2k0-2399g2ygs.js",
+      "static/chunks/0vmi5ratr5sb_.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/bots": [
-      "static/chunks/2gdf60irx3-ur.js",
+      "static/chunks/1v6god8s5cod9.js",
       "static/chunks/33h35rl6_ta6k.js",
-      "static/chunks/2k0-2399g2ygs.js",
+      "static/chunks/0vmi5ratr5sb_.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/offer": [
@@ -46,7 +46,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/setup": [
-      "static/chunks/1vh7r-aurn2nc.js",
+      "static/chunks/1znhvzmiv4vqj.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
@@ -61,7 +61,7 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/turbopack-27u243h3tbor7.js"
     ],
     "/wallet": [
-      "static/chunks/3al8r07peb884.js",
+      "static/chunks/1lx2w8qi-54ii.js",
       "static/chunks/33h35rl6_ta6k.js",
       "static/chunks/turbopack-27u243h3tbor7.js"
     ]
@@ -69,9 +69,9 @@ globalThis.__BUILD_MANIFEST = {
   "devFiles": [],
   "polyfillFiles": [],
   "lowPriorityFiles": [
-    "static/xnOGUN1wbRiaZBb5FPkHd/_buildManifest.js",
-    "static/xnOGUN1wbRiaZBb5FPkHd/_ssgManifest.js",
-    "static/xnOGUN1wbRiaZBb5FPkHd/_clientMiddlewareManifest.js"
+    "static/jOOAmx8bCyCQO7CbFt7Ck/_buildManifest.js",
+    "static/jOOAmx8bCyCQO7CbFt7Ck/_ssgManifest.js",
+    "static/jOOAmx8bCyCQO7CbFt7Ck/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [],
   "rootMainFilesTree": {},
@@ -88,9 +88,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/admin": {
       "otherChunks": [
-        "static/chunks/3ue7p8915ozuz.js",
+        "static/chunks/0jlpz4_5576l9.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/2k0-2399g2ygs.js"
+        "static/chunks/0vmi5ratr5sb_.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -99,9 +99,9 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/bots": {
       "otherChunks": [
-        "static/chunks/2gdf60irx3-ur.js",
+        "static/chunks/1v6god8s5cod9.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/2k0-2399g2ygs.js"
+        "static/chunks/0vmi5ratr5sb_.js"
       ],
       "runtimeModuleIds": [
         10783,
@@ -140,7 +140,7 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/setup": {
       "otherChunks": [
-        "static/chunks/1vh7r-aurn2nc.js",
+        "static/chunks/1znhvzmiv4vqj.js",
         "static/chunks/33h35rl6_ta6k.js"
       ],
       "runtimeModuleIds": [
@@ -170,7 +170,7 @@ globalThis.__BUILD_MANIFEST = {
     },
     "/wallet": {
       "otherChunks": [
-        "static/chunks/3al8r07peb884.js",
+        "static/chunks/1lx2w8qi-54ii.js",
         "static/chunks/33h35rl6_ta6k.js"
       ],
       "runtimeModuleIds": [
@@ -184,7 +184,7 @@ globalThis.__BUILD_MANIFEST = {
         "static/chunks/34iadwiy_k_kf.js",
         "static/chunks/1du90c73ayibj.js",
         "static/chunks/33h35rl6_ta6k.js",
-        "static/chunks/1z05g-zbq3m98.css"
+        "static/chunks/27602mw6lyyyb.css"
       ],
       "runtimeModuleIds": [
         10783,

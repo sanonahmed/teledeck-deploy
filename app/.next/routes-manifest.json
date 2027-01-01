@@ -217,7 +217,7 @@
   "dataRoutes": [
     {
       "page": "/task",
-      "dataRouteRegex": "^/_next/data/xnOGUN1wbRiaZBb5FPkHd/task\\.json$"
+      "dataRouteRegex": "^/_next/data/jOOAmx8bCyCQO7CbFt7Ck/task\\.json$"
     }
   ],
   "rsc": {
