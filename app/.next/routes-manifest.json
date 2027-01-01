@@ -118,6 +118,12 @@
       "namedRegex": "^/api/chat(?:/)?$"
     },
     {
+      "page": "/api/contact",
+      "regex": "^/api/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/contact(?:/)?$"
+    },
+    {
       "page": "/api/health",
       "regex": "^/api/health(?:/)?$",
       "routeKeys": {},
@@ -217,7 +223,7 @@
   "dataRoutes": [
     {
       "page": "/task",
-      "dataRouteRegex": "^/_next/data/XLMPjFijCz3IouBfH3x6L/task\\.json$"
+      "dataRouteRegex": "^/_next/data/sFhPj1vb1tnBherrmv0Ze/task\\.json$"
     }
   ],
   "rsc": {

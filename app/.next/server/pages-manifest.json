@@ -7,6 +7,7 @@
   "/admin": "pages/admin.html",
   "/api/account": "pages/api/account.js",
   "/api/chat": "pages/api/chat.js",
+  "/api/contact": "pages/api/contact.js",
   "/api/health": "pages/api/health.js",
   "/api/license": "pages/api/license.js",
   "/api/miniapp": "pages/api/miniapp.js",
